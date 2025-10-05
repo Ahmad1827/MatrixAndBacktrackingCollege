@@ -1,0 +1,38 @@
+Pentru aceasta tema folosim fisierele: main.c, main.h, task1_2.h, task3_5.h, task6.h, declarare.h.
+
+main.c: Folosim acest fisier pentru a rula functia main in care apelam functia "rulare()" din care porneste restul temei.
+
+main.h: in acest fisier realizam citirea care se face in fiecare task si afisarea fiecarui task. In plus, initializam anumite
+variabile cum ar fi: matricea "mat", matricea "mat_aux_task6" etc.
+
+task1_2.h: aici realizam corpul functiilor task1 si task2, care rezolva taskurile respective.
+    task1: schimbam valorile coloanei alese de jos in sus pana cand variabila "rotatie" ajung la 0.
+    task2: obtinem scorul prin verificarea cerintelor date: mergem pe fiecare linie si verificam care este simbolul recurent
+    maxim (problema clasica de bacalaureat info c/c++). Pentru scorul pe diagonala parcurgem doar linia a 2a, incepand cu a 2a coloana si terminam cu penultima coloana 
+    verificand prin 2 ifuri daca avem acelasi simbol pe diagonala principala, respectiv secundara. Pentru punctajele bonus verificam 
+    prin if-uri simple. Pentru ultimul punctaj bonus, verificam printr un vector de frecventa daca ne incadram in numarul de simboluri
+    cerute.
+
+task3_5.h: aici realizam corpul functiilor task3,task4 si task5, care rezolva taskurile respective.
+    task3: facem un for in care pentru fiecare coloana si rotatie citita de la tastatura folosim taskurile 1 si 2 pentru a realiza rotatia rotatie pe coloana
+    coloana, respectiv calculam punctajul pentru o asemenea matrice. La finalul forului ramanem cu punctajul total pe care il retinem in variabila
+    "points_total".
+    task4: Schimbam simbolul fiecarui element din matrice unu cate unu, de la 0 la 9 si verificam dupa fiecare schimbare care ar fi punctajul
+    obtinut ruland functia task2(), stocand in variabila maxim_posibil_task4 punctajul maxim teoretic.
+    task5: Rotim in fiecare mod posibil toate coloanele din matrice, doua cate doua, si verificam dupa fiecare rotatie care ar fi punctajul
+    obtinut ruland functia task2(), stocand in variabila maxim_posibil_task5 punctajul maxim teoretic. (foarte similar cu task4)
+
+task6.h: Aici avem corpul functiilor task6, back si backback, ultima functie fiind o incercare nereusita de a eficientiza programul.
+    task6: La inceput transformam matricea data in cea "ceruta" pentru a afla costul drumului cel mai scurt, iar apoi apelam ori back ori backback
+    pentru a afla drumul.
+    back: este o metoda de a afla costul drumului cel mai scurt prin metoda backtracking (foarte neeficienta), dar din cauza neeficientei 3 teste
+    ruleaza mult mult mult mult prea greu (niciodata :) ).
+    backback: este o incercare nereusita de a face programul mai eficient; am incercat sa fac acel backtracking sa mearga pe etape, un fel de divide et impera
+    care a mers pentru testul 7 dar a ramas prea neeficient pe testul 9 si 10. in aceasta functie se stoca in matricea dp (incercare de programare dinamica)
+    drumul cel mai scurt de la un anumit element cu 20 de coloane mai in spate de pe toate liniile la elementul de pe coloanele i si j. Practic vedeam
+    fiecare drum minim de la i si j la i si j+20, i+1,j la i si j+20, i+2 si j la i si j+20. De ce 20? pentru ca am observat ca dupa aproximativ 20 de coloane
+    si 3 linii backtackingul devine destul de neeficient. In functia task6 verifica daca numarul meu de coloane e sub sau peste 30, daca este sub atunci doar folosesc
+    functia back si totul e ok, daca nu, folosesc backback printr un while ca sa aflu din 20 in 20 de coloane care ar fi drumul cel mai scurt. Din cauza
+    crizei de timp am lasat balta ideea si am zis sa postez tema fara 4 puncte din taskul bonus.
+
+declarare.h: Aici declaram toate functiile si variabilele(aproximativ).
